@@ -1072,6 +1072,13 @@ h1,h2,h3,h4,h5{ font-family: 'Space Grotesk', sans-serif; font-weight:600; lette
    RESPONSIVE
    ============================================ */
 @media (max-width: 980px){
+  .nav-inner{
+    gap: 12px;
+  }
+  /* Hide the navbar CTA on tablet/mobile — burger menu + hero CTA cover this */
+  .nav .nav-inner > .btn-primary{
+    display: none;
+  }
   .nav-links{
     display: flex;
     flex-direction: column;
@@ -1114,8 +1121,9 @@ h1,h2,h3,h4,h5{ font-family: 'Space Grotesk', sans-serif; font-weight:600; lette
 
 @media (max-width: 600px){
   .container{ padding: 0 20px; }
-  .nav-inner{ padding: 12px 20px; }
+  .nav-inner{ padding: 12px 20px; gap: 10px; }
   .brand-name{ font-size: 15px; }
+  .brand-logo{ height: 30px; }
   .needs-wrap{ padding: 24px; }
   .needs-panel{ padding: 20px; }
   .contact-form{ padding: 24px; }
@@ -1123,8 +1131,33 @@ h1,h2,h3,h4,h5{ font-family: 'Space Grotesk', sans-serif; font-weight:600; lette
   .footer-grid{ grid-template-columns: 1fr; }
   .footer-bottom{ flex-direction: column; gap: 8px; text-align: center; }
   .griffin-stage{ max-width: 320px; }
-  .hero-ctas .btn{ flex: 1; }
+
+  /* Stack hero CTAs vertically so nothing is cut off */
+  .hero-ctas{
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+  .hero-ctas .btn{
+    width: 100%;
+    flex: none;
+    padding: 14px 20px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+
   .scroll-hint{ display: none; }
+}
+
+@media (max-width: 380px){
+  .brand-name{ font-size: 14px; }
+  .brand-logo{ height: 28px; }
+  .hero-ctas .btn{
+    font-size: 13px;
+    padding: 13px 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce){
